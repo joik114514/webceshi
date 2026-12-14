@@ -7,9 +7,10 @@ tags: [Demo, Security, Encryption, Markdown]
 category: Examples
 lang: en
 encrypted: true
-password: "shirone-secret"
+password: "111"
 passwordHint: "Hint: the demo unlock password is shirone-secret"
 hideHomeContent: true
+brain: true
 ---
 
 # Password Protected Article

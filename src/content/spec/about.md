@@ -1,10 +1,29 @@
-# About Shirone
+# 关于我
+我是一名在读大学生，喜欢折腾电脑硬件，是一名垃圾佬，对计算机硬件配置有一定的了解。
 
-Welcome to the demo site of **Shirone** (白音) — an expressive, anime-inspired blog theme built on the **Material 3 Expressive (M3E)** design system.
+# 技术方向
+目前在读专业为计算机网络技术，主要方向为路由配置、服务器系统管理以及网络维修于维护。因为就读的是高职，所以更偏重实操方面。
+- **不足**
 
+对于更深层的计算编程语言，我的掌握程度还不够，目前还在学习中。
+
+学历方面偏低，所以正在备战专升本。
+
+# 联系方式
+- **GitHub**
+::github{repo="github.com/joik114514"}
+↑我的GitHub地址
+# 关于本站
+- **建站契机**
+
+说来也怪，我脑子一热就搭建了这个网站。
+
+- **鸣谢**
+
+再次感谢**Shirone**这个项目，本站是基于这个项目所建立的。
 ::github{repo="LyraVoid/Shirone"}
-
-## ✦ Design & Philosophy
+↑源项目地址
+<!-- ## ✦ Design & Philosophy
 
 Shirone aims to combine the warmth of expressive anime aesthetics with the rigor of modern web engineering:
 
@@ -23,4 +42,5 @@ Shirone aims to combine the warmth of expressive anime aesthetics with the rigor
 
 ## ✦ Credits
 
-- **Font**: [Yozai Font (悠哉字体)](https://github.com/lxgw/yozai-font) by [lxgw](https://github.com/lxgw)
+- **Font**: [Yozai Font (悠哉字体)](https://github.com/lxgw/yozai-font) by [lxgw](https://github.com/lxgw) -->
+<!-- ::github{repo="http://github.com/joik114514"} -->

@@ -57,8 +57,10 @@ export const siteConfig: SiteConfig = withUserConfig("site", {
 		// desktop 用于 >= 1024px；mobile 仅用于 < 1024px 的首页，手机非首页不显示壁纸。
 		// 数组顺序就是轮播顺序；只需要静态 Banner 时，每组保留一张图片即可。
 		src: {
-			desktop: ["assets/images/banner/desktop/1.webp"],
-			mobile: ["assets/images/banner/mobile/1.webp"],
+			desktop: ["assets/images/banner/desktop/001.webp"],
+			//desktop:[],
+			//zmd:["assets/images/banner/desktop/001.webp"],
+			mobile: ["assets/images/banner/mobile/ming03.webp"],
 		},
 		// 图片裁切焦点："top"、"center" 或 "bottom"。
 		position: "center",
@@ -70,14 +72,14 @@ export const siteConfig: SiteConfig = withUserConfig("site", {
 		homeText: {
 			// 仅在首页 Banner 中显示，标题与副标题会上下居中排列。
 			enable: true,
-			title: "Shirone",
+			title: "Hello World",
 			subtitle: [
 				//"特別なことはないけど、君がいると十分です",
 				//"今でもあなたは私の光",
 				//"君ってさ、知らないうちに私の毎日になってたよ",
 				//"君と話すと、なんか毎日がちょっと楽しくなるんだ",
-				//"今日はなんでもない日。でも、ちょっとだけいい日",  //先注释掉，默认配置
-				"这是一个博客站点",
+				//"今日はなんでもない日。でも、ちょっとだけいい日",  //原始配置，先注释掉
+				"这是一个博客站点，写一些技术分享与随笔。",
 			],
 			typewriter: {
 				// 副标题逐字显示；关闭后直接显示完整副标题。

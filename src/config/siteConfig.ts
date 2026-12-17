@@ -10,9 +10,9 @@ import { withUserConfig } from "../utils/config-overlay.ts";
  * 类型见 src/types/config.ts。
  */
 export const siteConfig: SiteConfig = withUserConfig("site", {
-	site: "https://bokeweb.pages.dev/",//"https://shirone.mysqil.com/",
+	site: "https://bokeweb.pages.dev/", //"https://shirone.mysqil.com/",
 	base: "/",
-	title: "My web",	//站点主标题
+	title: "My web", //站点主标题
 	subtitle: "Hello world", //站点副标题
 	// 电脑端顶栏标题与导航内容区域："left" 左对齐，"center" 居中。
 	topAppBar: {
@@ -91,7 +91,7 @@ export const siteConfig: SiteConfig = withUserConfig("site", {
 				// 打字完成后停顿时间，单位为毫秒。
 				pauseTime: 2000,
 				// 完成后是否循环播放；关闭表示只播放一次。
-				loop: false,	//true or false
+				loop: false, //true or false
 			},
 		},
 		carousel: {

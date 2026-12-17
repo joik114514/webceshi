@@ -142,6 +142,7 @@ export function buildAtomXml({
 	items,
 }: BuildAtomXmlOptions): string {
 	const latestUpdated = items.reduce(
+		// biome-ignore lint/complexity/useMathMinMax: operands are Date objects; Math.max() returns a number and would break latestUpdated.toISOString()
 		(latest, item) => (item.updated > latest ? item.updated : latest),
 		new Date(0),
 	);

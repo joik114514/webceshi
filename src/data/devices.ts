@@ -83,28 +83,28 @@ export const devicesData: DeviceItem[] = [
 	{
 		id: "ROG-Zephyrus-16(2021)",
 		name: "ROG Zephyrus 16(2021)",
-		brand:"华硕",
-		category:"desk",
+		brand: "华硕",
+		category: "desk",
 		status: "active",
 		specs: "i7-11800H / RTX 3060 / 16GB / 1TB SSD",
-		description:"主力学习机器（二手）",
-		icon:"111",
+		description: "主力学习机器（二手）",
+		icon: "111",
 		featured: true,
-		year:"2026",
-		link:"https://rog.asus.com.cn/laptops/rog-zephyrus/2021-rog-zephyrus-m16-series/"
+		year: "2026",
+		link: "https://rog.asus.com.cn/laptops/rog-zephyrus/2021-rog-zephyrus-m16-series/",
 	},
 	{
 		id: "自组洋垃圾",
 		name: "英特尔X99平台",
-		brand:"精粤",
-		category:"desk",
+		brand: "精粤",
+		category: "desk",
 		status: "backup",
 		specs: "主板x99 / E5-266v3 / 16GB / 500GB SSD+120GB sata SSD+1TBHDD/ RX580",
-		description:"孩子不懂事组着玩的",
-		icon:"111",
-		year:"2023",
+		description: "孩子不懂事组着玩的",
+		icon: "111",
+		year: "2023",
 		//link:"https://rog.asus.com.cn/laptops/rog-zephyrus/2021-rog-zephyrus-m16-series/"
-	}
+	},
 ];
 
 /** 获取所有设备数据列表 */

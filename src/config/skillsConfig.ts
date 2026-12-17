@@ -32,5 +32,5 @@ export const skillsConfig: SkillsConfig = withUserConfig("skills", {
 			icon: "material-symbols:construction-rounded",
 		},
 	],
-	 disabledNames: [],
+	disabledNames: [],
 });

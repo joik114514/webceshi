@@ -12,7 +12,7 @@ import { withUserConfig } from "../utils/config-overlay.ts";
 export const siteConfig: SiteConfig = withUserConfig("site", {
 	site: "https://bokeweb.pages.dev/", //"https://shirone.mysqil.com/",
 	base: "/",
-	title: "My web", //站点主标题
+	title: "桜の小屋", //站点主标题
 	subtitle: "Hello world", //站点副标题
 	// 电脑端顶栏标题与导航内容区域："left" 左对齐，"center" 居中。
 	topAppBar: {

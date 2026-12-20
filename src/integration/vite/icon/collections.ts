@@ -67,6 +67,8 @@ function resolveIconSetPath(prefix: string): string | null {
  * Mirrors `src/config/integrationsConfig.ts`.
  */
 const ICON_PREFIXES: ReadonlySet<string> = new Set<string>([
+	"game-icons",
+	"material-icon-theme",
 	"fa7-brands",
 	"fa7-solid",
 	"material-symbols",

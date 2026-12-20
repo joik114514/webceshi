@@ -41,10 +41,12 @@ test("every allowed icon set is a dependency of the theme", () => {
 	}
 });
 
-test("the allow-list is exactly the four sets the theme references", () => {
+test("the allow-list is exactly the six sets the theme references", () => {
 	assert.deepEqual([...ICON_PREFIXES].sort(), [
 		"fa7-brands",
 		"fa7-solid",
+		"game-icons",
+		"material-icon-theme",
 		"material-symbols",
 		"simple-icons",
 	]);

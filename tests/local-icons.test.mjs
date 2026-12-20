@@ -49,6 +49,7 @@ test("the allow-list is exactly the six sets the theme references", () => {
 		"material-icon-theme",
 		"material-symbols",
 		"simple-icons",
+		"mdi"
 	]);
 });
 
@@ -90,6 +91,65 @@ test("an SVG becomes a local-prefixed icon", () => {
 	assert.equal(icon.width, 24);
 	assert.equal(icon.height, 24);
 	assert.match(String(icon.body), /<path/);
+});
+
+test("an Iconify single-icon JSON becomes a local-prefixed icon", () => {
+	// The shape an entry takes inside a set's icons.json: one file, one icon.
+	const target = join(dir, "iconify-json");
+	mkdirSync(target, { recursive: true });
+	writeFileSync(
+		join(target, "pc.json"),
+		JSON.stringify({
+			body: '<path fill="currentColor" d="M0 0h512v512H0z"/>',
+			width: 512,
+			height: 512,
+		}),
+	);
+	const collection = collectLocalIcons(target);
+	assert.ok(collection);
+	assert.deepEqual(Object.keys(collection.icons), ["pc"]);
+	const icon = collection.icons.pc;
+	assert.equal(icon.width, 512);
+	assert.equal(icon.height, 512);
+	assert.match(String(icon.body), /^<path/);
+});
+
+test("an Iconify JSON without width/height falls back to 16", () => {
+	const target = join(dir, "iconify-json-default");
+	mkdirSync(target, { recursive: true });
+	writeFileSync(
+		join(target, "dot.json"),
+		JSON.stringify({ body: '<circle cx="8" cy="8" r="7"/>' }),
+	);
+	const icon = collectLocalIcons(target)?.icons.dot;
+	assert.ok(icon);
+	assert.equal(icon.width, 16);
+	assert.equal(icon.height, 16);
+});
+
+test("a malformed or empty JSON icon is dropped, not fatal", () => {
+	const target = join(dir, "iconify-json-bad");
+	mkdirSync(target, { recursive: true });
+	writeFileSync(
+		join(target, "good.json"),
+		JSON.stringify({
+			body: '<rect width="8" height="8"/>',
+			width: 8,
+			height: 8,
+		}),
+	);
+	writeFileSync(join(target, "broken.json"), "{ not json");
+	writeFileSync(join(target, "empty.json"), JSON.stringify({ body: "  " }));
+	writeFileSync(
+		join(target, "array.json"),
+		JSON.stringify([{ body: "<path/>" }]),
+	);
+	// A whole icon set (an `icons` map) is not a single icon and is ignored.
+	writeFileSync(
+		join(target, "set.json"),
+		JSON.stringify({ prefix: "x", icons: { a: { body: "<path/>" } } }),
+	);
+	assert.deepEqual(Object.keys(collectLocalIcons(target).icons), ["good"]);
 });
 
 test("viewBox drives the dimensions when width/height disagree", () => {

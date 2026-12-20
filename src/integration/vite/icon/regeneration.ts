@@ -148,8 +148,9 @@ export function shironesIconRegeneration(
 			server.watcher.on("all", (event, file) => {
 				if (event !== "add" && event !== "change" && event !== "unlink") return;
 				// Only a scanned source or a project icon can change the result.
-				const extension = extname(file);
-				if (extension !== ".svg" && !SOURCE_EXTENSIONS.has(extension)) return;
+				const extension = extname(file).toLowerCase();
+				const localIcon = extension === ".svg" || extension === ".json";
+				if (!localIcon && !SOURCE_EXTENSIONS.has(extension)) return;
 				const path = normalisePath(file);
 				if (
 					!watchedRoots.some(
@@ -157,6 +158,15 @@ export function shironesIconRegeneration(
 					)
 				)
 					return;
+				// A `.json` only matters under `src/icons/`: content data files
+				// (frontmatter.json, content.lock.json, …) also change on save and
+				// would otherwise regenerate the collections for nothing.
+				if (
+					extension === ".json" &&
+					!path.startsWith(`${normalisePath(localIconDir)}/`)
+				)
+					return;
+
 				clearTimeout(pending.get(paths.projectRoot));
 				pending.set(
 					paths.projectRoot,

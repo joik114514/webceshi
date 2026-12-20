@@ -9,6 +9,7 @@
 		"ignoreUnknown": false,
 		"includes": [
 			"**",
+			"!**/vendor/**/*",
 			"!**/src/**/*.css",
 			"!**/*.md",
 			"!**/src/public/**/*",

@@ -9,7 +9,8 @@
  * request per glyph.
  *
  * It also produces the `local` collection from a project's own
- * `src/icons/*.svg`, which used to come from astro-icon. That package is gone:
+ * `src/icons/*.svg` (and Iconify single-icon `*.json` files), which used to
+ * come from astro-icon. That package is gone:
  * it decided which sets to load by reading the *user's* `package.json`, which
  * forced four `@iconify-json/*` packages onto every user's dependency list.
  * This module resolves from inside the installed package instead, so those
@@ -73,6 +74,7 @@ const ICON_PREFIXES: ReadonlySet<string> = new Set<string>([
 	"fa7-solid",
 	"material-symbols",
 	"simple-icons",
+	"mdi",
 ]);
 
 /**
@@ -148,7 +150,43 @@ function parseLocalIcon(
 }
 
 /**
- * Build the `local` collection from a project's own SVGs.
+ * Turn one `src/icons/<name>.json` file into an Iconify icon.
+ *
+ * Accepts the single-icon Iconify JSON shape — the form an entry takes inside a
+ * set's `icons.json`, e.g. `"pc": { "body": "<path …/>", "width": 512,
+ * "height": 512 }` — so a glyph copied out of an icon set (or written by hand)
+ * can be dropped in without converting it to SVG. `width`/`height` are optional
+ * and fall back to Iconify's 16, the value `addCollection` assumes for a
+ * body-only icon. Set-level fields (`icons`, `aliases`, …) are not read: one
+ * file is one icon. Anything malformed is dropped, never thrown on.
+ */
+function parseLocalJsonIcon(
+	source: string,
+): Record<string, number | string> | null {
+	let data: unknown;
+	try {
+		data = JSON.parse(source);
+	} catch {
+		return null;
+	}
+	if (typeof data !== "object" || data === null || Array.isArray(data)) {
+		return null;
+	}
+	const { body, width, height } = data as {
+		body?: unknown;
+		width?: unknown;
+		height?: unknown;
+	};
+	if (typeof body !== "string" || body.trim() === "") return null;
+	const side = (value: unknown): number =>
+		typeof value === "number" && Number.isFinite(value) && value > 0
+			? value
+			: 16;
+	return { body: body.trim(), width: side(width), height: side(height) };
+}
+
+/**
+ * Build the `local` collection from a project's own SVGs and Iconify JSON icons.
  *
  * Returns `null` when the directory is missing or holds no icon, so the
  * generated module stays byte-identical for a project that never adds one.
@@ -166,7 +204,8 @@ export function collectLocalIcons(
 /**
  * Walks `directory` recursively, naming each icon by its path relative to the
  * icon root: `src/icons/foo.svg` becomes `foo`, and `src/icons/sub/bar.svg`
- * becomes `sub/bar`.
+ * becomes `sub/bar`; `src/icons/foo.json` (Iconify single-icon JSON) is named the
+ * same way, and any other extension is ignored.
  *
  * astro-icon exposed sub-directories the same way, so a package-mode override
  * file carried over from that era keeps working. Flattening instead would be
@@ -196,9 +235,14 @@ function collectLocalIconsFrom(
 			collectLocalIconsFrom(root, absolute, icons);
 			continue;
 		}
-		if (!entry.name.toLowerCase().endsWith(".svg")) continue;
-		const parsed = parseLocalIcon(readFileSync(absolute, "utf8"));
-		if (parsed) icons[`${prefix}${entry.name.slice(0, -4)}`] = parsed;
+		const lower = entry.name.toLowerCase();
+		const svg = lower.endsWith(".svg");
+		if (!svg && !lower.endsWith(".json")) continue;
+		const source = readFileSync(absolute, "utf8");
+		const parsed = svg ? parseLocalIcon(source) : parseLocalJsonIcon(source);
+		if (parsed) {
+			icons[`${prefix}${entry.name.slice(0, svg ? -4 : -5)}`] = parsed;
+		}
 	}
 }
 

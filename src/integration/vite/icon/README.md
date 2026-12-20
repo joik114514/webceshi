@@ -94,17 +94,30 @@ copy to keep in step.
 
 ## The `local` collection
 
-A project's own `src/icons/*.svg` is emitted under the `local` prefix, which is
+A project's own `src/icons/*.svg` and `src/icons/*.json` are emitted under the
+`local` prefix, which is
 what replaced astro-icon's icon directory. It used to require four
 `@iconify-json/*` packages on every user's `package.json` because astro-icon
 located sets by reading that file; this module resolves them from inside the
 installed package instead, so those sets ship as the theme's dependencies and
 the user declares none of them.
 
+A file may also be an Iconify single-icon `src/icons/<name>.json` — the shape an
+entry takes inside a set's `icons.json` — so a glyph copied out of an icon set
+needs no conversion:
+
+```json
+{ "body": "<path fill=\"currentColor\" d=\"…\"/>", "width": 512, "height": 512 }
+```
+
+`body` is raw SVG markup; `width`/`height` are optional and default to 16, so
+copy a 512-grid glyph's numbers across or it will be clipped. One file is one
+icon (a whole set's `icons` map is not read), and the name is the file name
+with the extension stripped, exactly like `.svg`.
 `Icon.svelte` maps a bare `<icon>` (no `prefix:`) onto `local:`, which keeps
 astro-icon's call-site syntax working. Parsing is regex-based and lenient — a
-file with no `viewBox`/`width`/`height`, or an empty `<svg>`, is dropped rather
-than thrown on, matching what astro-icon did.
+file with no `viewBox`/`width`/`height`, an empty `<svg>`, or malformed JSON is
+dropped rather than thrown on, matching what astro-icon did.
 
 ## Errors
 

@@ -27,5 +27,10 @@ export const profileConfig: ProfileConfig = withUserConfig("profile", {
 			icon: "fa7-brands:github",
 			url: "https://github.com/joik114514",
 		},
+		{
+			name: "Email",
+			icon: "mdi:email",
+			url: "http://baidu.com",
+		},
 	],
 });

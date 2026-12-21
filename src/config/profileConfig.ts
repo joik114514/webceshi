@@ -30,7 +30,12 @@ export const profileConfig: ProfileConfig = withUserConfig("profile", {
 		{
 			name: "Email",
 			icon: "mdi:email",
-			url: "http://baidu.com",
+			url: "http://tshe114514_2022@qq.com",
+		},
+		{
+			nmme: "staem",
+			icon: "fa7-brands:steam",
+			url: "https://steamcommunity.com/profiles/76561199191227146/"
 		},
 	],
 });

@@ -94,10 +94,10 @@ ps.如果想回退
 找不到截图了，大致意思是缺少一个包依赖
 
     [vite]: Rolldown failed to resolve import "music-metadata"
-  from "/opt/buildhome/repo/src/utils/music/local-metadata.ts".[vite]: Rolldown failed to resolve import "music-metadata"
-  from "/opt/buildhome/repo/src/utils/music/local-metadata.ts".
+     from "/opt/buildhome/repo/src/utils/music/local-metadata.ts".[vite]: Rolldown failed to resolve import "music-metadata"
+    from "/opt/buildhome/repo/src/utils/music/local-metadata.ts".
 
-扔个ai分析，ai检测到构建日志中也缺少这个依赖包
+扔给ai分析，ai检测到构建日志中也缺少这个依赖包
     
     Lockfile is up to date, resolution step is skipped
 

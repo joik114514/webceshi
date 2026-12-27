@@ -1,8 +1,7 @@
 <script lang="ts">
-import Chips from "@components/atoms/action/Chips.svelte";
 import Card from "@components/atoms/display/Card.svelte";
 import Icon from "@components/atoms/display/Icon.svelte";
-import TextField from "@components/atoms/input/TextField.svelte";
+import CollectionFilters from "@components/molecules/CollectionFilters.svelte";
 import FriendCard from "@components/molecules/FriendCard.svelte";
 import ListPagination from "@components/molecules/ListPagination.svelte";
 import PageHeader from "@components/molecules/PageHeader.svelte";
@@ -110,7 +109,7 @@ onMount(() => {
 });
 </script>
 
-<Card color="var(--card-bg)" radius="l" class="friend-section px-8 py-6">
+<Card color="var(--card-bg)" radius="l" class="friend-section px-3 py-4 sm:px-8 sm:py-6">
 	<PageHeader
 		icon="material-symbols:handshake-outline-rounded"
 		{title}
@@ -119,40 +118,13 @@ onMount(() => {
 
 	{#if friends.length > 0}
 		<div class="friend-section__tools" bind:this={toolsEl} tabindex="-1">
-			<div class="friend-section__search">
-				<TextField
-					type="search"
-					bind:value={() => query, setQuery}
-					placeholder={i18n(I18nKey.search)}
-					label={i18n(I18nKey.search)}
-					hideLabel
-					variant="outlined"
-					class="!rounded-(--shape-corner-l)"
-				>
-					<Icon slot="leading" icon="material-symbols:search-rounded" aria-hidden="true" />
-				</TextField>
-				{#if query}
-					<button
-						type="button"
-						class="friend-section__search-clear"
-						aria-label={i18n(I18nKey.clear)}
-						onclick={() => setQuery("")}
-					>
-						<Icon icon="material-symbols:close-rounded" aria-hidden="true" />
-					</button>
-				{/if}
-			</div>
-
-			{#if tagItems.length > 0}
-				<div class="friend-section__chips">
-					<Chips
-						items={tagItems}
-						variant="filter"
-						bind:value={() => selectedTag, setFilter}
-					/>
-				</div>
-			{/if}
-			<p class="friend-section__count">{countLabel(visibleCount)}</p>
+			<CollectionFilters
+				bind:query={() => query, setQuery}
+				bind:category={() => selectedTag, setFilter}
+				items={tagItems}
+				label={i18n(I18nKey.friendsFilterLabel)}
+				count={countLabel(visibleCount)}
+			/>
 		</div>
 	{/if}
 
@@ -174,7 +146,7 @@ onMount(() => {
 			</noscript>
 		{/if}
 	{:else}
-		<div class="friend-section__empty">
+		<div class="friend-section__empty" role="status">
 			<Icon icon="material-symbols:search-off-outline-rounded" aria-hidden="true" />
 			<span>{i18n(I18nKey.friendsNoResults)}</span>
 		</div>
@@ -187,69 +159,16 @@ onMount(() => {
 </Card>
 
 <style lang="stylus">
-@import "../../styles/breakpoints.styl"
-
 .friend-section
-	display: block
-
-	&__tools
-		display: flex
-		flex-direction: column
-		gap: 0.875rem
-		padding-bottom: 1.5rem
-		border-bottom: 1px solid var(--outline-variant)
-
-	&__search
-		position: relative
-		width: 100%
-		max-width: 32rem
-
-		:global(.m3-text-field)
-			width: 100%
-
-	&__search-clear
-		position: absolute
-		right: 0.5rem
-		top: 50%
-		transform: translateY(-50%)
-		display: inline-flex
-		flex-shrink: 0
-		align-items: center
-		justify-content: center
-		width: 1.75rem
-		height: 1.75rem
-		padding: 0.25rem
-		border: none
-		background: none
-		color: var(--on-surface-variant)
-		cursor: pointer
-		border-radius: var(--shape-corner-full)
-		> :global(svg)
-			width: 1.25rem
-			height: 1.25rem
-		&:hover
-			background: unquote("color-mix(in oklab, var(--on-surface-variant) 8%, transparent)")
-
-	&__chips
-		width: 100%
-
-	&__count
-		margin: 0
-		color: var(--on-surface-variant)
-		font: var(--m3e-type-body-small)
-
 	&__pagination
 		margin-top: var(--m3e-space-6)
 		min-height: 3rem
 
 	&__list
 		display: grid
-		grid-template-columns: 1fr
-		gap: 1rem
-		padding-top: 1.5rem
-
-		@media (min-width: bp-md)
-			grid-template-columns: repeat(2, 1fr)
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr))
+		gap: var(--m3e-space-4)
+		padding-top: var(--m3e-space-5)
 
 	&__empty
 		display: flex
@@ -263,11 +182,4 @@ onMount(() => {
 		> :global(svg)
 			width: 2.5rem
 			height: 2.5rem
-
-	@media (max-width: bp-sm - 1px)
-		padding: 1rem 0.75rem
-
-		&__list
-			padding-top: 1.25rem
-
 </style>

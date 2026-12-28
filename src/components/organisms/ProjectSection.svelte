@@ -1,12 +1,13 @@
 <script lang="ts">
 /** 项目页主体（有机体）：实时搜索 + 按分类筛选 + 瀑布流瓷砖网格。 */
 import Card from "@components/atoms/display/Card.svelte";
-import Icon from "@components/atoms/display/Icon.svelte";
 import CollectionFilters from "@components/molecules/CollectionFilters.svelte";
+import EmptyState from "@components/molecules/EmptyState.svelte";
 import PageHeader from "@components/molecules/PageHeader.svelte";
 import ProjectCard from "@components/molecules/ProjectCard.svelte";
 import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
+import { createListHistory } from "@utils/list-history";
 import { packMasonry, setupMasonry } from "@utils/masonry";
 import { onMount } from "svelte";
 import type { ProjectCategory, ProjectItem } from "@/types/projectsConfig";
@@ -25,7 +26,6 @@ let {
 
 let query = $state("");
 let selectedCategory = $state("");
-let initialized = false;
 let gridEl: HTMLElement | undefined = $state();
 
 const enabledItems = $derived(items.filter((item) => item.enable !== false));
@@ -58,32 +58,37 @@ const filteredItems = $derived.by(() => {
 	});
 });
 
-// URL 参数同步（?category= / ?q=）
-$effect(() => {
-	const c = selectedCategory;
-	const q = query;
-	if (!initialized) return;
-	const params = new URLSearchParams(window.location.search);
-	params.delete("category");
-	params.delete("q");
-	if (c) params.set("category", c);
-	if (q.trim()) params.set("q", q.trim());
-	const qs = params.toString();
-	history.replaceState(
-		history.state,
-		"",
-		qs ? `?${qs}` : window.location.pathname,
-	);
+const listHistory = createListHistory({
+	read: (params) => {
+		query = params.get("q") || "";
+		selectedCategory = params.get("category") || "";
+	},
+	write: (params) => {
+		params.delete("q");
+		params.delete("category");
+		if (query.trim()) params.set("q", query.trim());
+		if (selectedCategory) params.set("category", selectedCategory);
+	},
+	element: () => document.querySelector<HTMLElement>(".projects-section"),
 });
+
+function setQuery(value: string) {
+	query = value;
+	listHistory.replace();
+}
+
+function setCategory(value: string) {
+	selectedCategory = value;
+	listHistory.replace();
+}
 
 /** 瀑布流：复用文章列表的最短列打包（utils/masonry.ts）。
  * 有封面/无封面卡片高度天然混合，span 行数消除列间空洞；
  * ResizeObserver 处理换列数，过滤后的子项重建由 $effect 重排。 */
 onMount(() => {
-	const params = new URLSearchParams(window.location.search);
-	selectedCategory = params.get("category") || "";
-	query = params.get("q") || "";
-	initialized = true;
+	const disconnect = listHistory.connect();
+	listHistory.replace();
+	return disconnect;
 });
 
 $effect(() => {
@@ -112,11 +117,11 @@ $effect(() => {
 
 	{#if enabledItems.length > 0}
 		<CollectionFilters
-			bind:query
-			bind:category={selectedCategory}
+			bind:query={() => query, setQuery}
+			bind:category={() => selectedCategory, setCategory}
 			items={categoryItems.length > 1 ? categoryItems : []}
 			label={i18n(I18nKey.projectCategories)}
-			count={`${filteredItems.length} ${i18n(I18nKey.projectsCounts)}`}
+			count={`${filteredItems.length} ${i18n(filteredItems.length === 1 ? I18nKey.projectsCount : I18nKey.projectsCounts)}`}
 		/>
 	{/if}
 
@@ -129,10 +134,10 @@ $effect(() => {
 			</div>
 		{/key}
 	{:else}
-		<div class="projects-section__empty" role="status">
-			<Icon icon="material-symbols:folder-off-outline-rounded" aria-hidden="true" />
-			<span>{i18n(I18nKey.projectsNoResults)}</span>
-		</div>
+		<EmptyState
+			icon="material-symbols:folder-off-outline-rounded"
+			label={enabledItems.length === 0 ? i18n(I18nKey.noData) : i18n(I18nKey.projectsNoResults)}
+		/>
 	{/if}
 </Card>
 
@@ -140,22 +145,6 @@ $effect(() => {
 @import "../../styles/breakpoints.styl"
 
 .projects-section
-	&__empty
-		display: flex
-		flex-direction: column
-		align-items: center
-		justify-content: center
-		gap: 0.875rem
-		min-height: 12rem
-		padding-top: 1.5rem
-		color: var(--on-surface-variant)
-		font: var(--m3e-type-body-large)
-
-		> :global(svg)
-			width: 2.75rem
-			height: 2.75rem
-			color: var(--outline)
-
 	&__grid
 		display: grid
 		grid-template-columns: minmax(0, 1fr)

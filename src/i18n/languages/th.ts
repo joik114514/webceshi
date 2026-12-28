@@ -4,6 +4,7 @@ import type { Translation } from "../translation.ts";
 export const th: Translation = {
 	[Key.home]: "หน้าแรก",
 	[Key.about]: "เกี่ยวกับ",
+	[Key.aboutDescription]: "เกี่ยวกับผู้เขียนและเว็บไซต์นี้",
 	[Key.archive]: "คลัง",
 	[Key.archiveGroup]: "จัดกลุ่มคลัง",
 	[Key.archiveGroupYear]: "ตามปี",
@@ -20,6 +21,16 @@ export const th: Translation = {
 	[Key.momentsFilterLabel]: "กรองโมเมนต์ตามแท็ก",
 	[Key.compassFilterLabel]: "กรองเว็บไซต์ตามกลุ่ม",
 	[Key.animeFilterLabel]: "กรองอนิเมะตามสถานะ",
+	[Key.moreOptions]: "ตัวเลือกเพิ่มเติม",
+	[Key.ratingLabel]: "คะแนน",
+	[Key.momentMood]: "อารมณ์",
+	[Key.photoFallback]: "รูปที่ {index}",
+	[Key.projectsFeatured]: "แนะนำ",
+	[Key.skillsCount]: "ทักษะ",
+	[Key.skillsNoResults]: "ไม่พบทักษะที่ตรงกับตัวกรอง",
+	[Key.protectedContentError]: "ไม่สามารถอ่านเนื้อหาที่ป้องกันไว้ได้",
+	[Key.categoryCount]: "หมวดหมู่",
+	[Key.tagCount]: "แท็ก",
 
 	[Key.friends]: "เพื่อน",
 	[Key.friendsNoResults]: "ไม่พบเพื่อนที่ตรงกับตัวกรอง",
@@ -29,6 +40,7 @@ export const th: Translation = {
 
 	[Key.moments]: "โมเมนต์",
 	[Key.momentsNoResults]: "ไม่มีโมเมนต์ที่ตรงกับตัวกรอง",
+	[Key.momentsLoadFailed]: "โหลดโมเมนต์ไม่สำเร็จ",
 	[Key.momentsBanner]: "บันทึกสั้น ๆ — ชีวิต งาน และความสุขเล็ก ๆ",
 	[Key.momentsCount]: "ชิ้น",
 	[Key.momentsCounts]: "ชิ้น",
@@ -48,6 +60,7 @@ export const th: Translation = {
 	[Key.anime]: "อนิเมะ",
 	[Key.animeBanner]: "รายการดูของฉัน — กำลังดู ดูจบแล้ว และคิวถัดไป",
 	[Key.animeNoResults]: "ไม่มีอนิเมะที่ตรงกับตัวกรอง",
+	[Key.animeCount]: "เรื่อง",
 	[Key.animeCounts]: "เรื่อง",
 	[Key.animeStatusWatching]: "กำลังดู",
 	[Key.animeStatusCompleted]: "ดูจบแล้ว",
@@ -66,6 +79,7 @@ export const th: Translation = {
 	[Key.compass]: "เข็มทิศ",
 	[Key.compassBanner]: "เว็บไซต์ที่ฉันกลับมาใช้บ่อย — เครื่องมือพัฒนา เอกสาร และหลุมกระต่าย",
 	[Key.compassNoResults]: "ไม่พบเว็บไซต์ที่ตรงกับคำค้นหา",
+	[Key.compassCount]: "เว็บไซต์",
 	[Key.compassCounts]: "เว็บไซต์",
 
 	[Key.skills]: "ทักษะ",
@@ -80,6 +94,7 @@ export const th: Translation = {
 
 	[Key.projects]: "โปรเจกต์",
 	[Key.projectsBanner]: "ผลงาน การทดลอง และระบบที่คัดสรรและสร้างขึ้นให้ใช้งานได้ยาวนาน",
+	[Key.projectsCount]: "โปรเจกต์",
 	[Key.projectsCounts]: "โปรเจกต์",
 	[Key.projectCategories]: "หมวดหมู่โปรเจกต์",
 	[Key.projectPhaseShipped]: "เผยแพร่แล้ว",
@@ -92,6 +107,7 @@ export const th: Translation = {
 
 	[Key.devices]: "อุปกรณ์ของฉัน",
 	[Key.devicesBanner]: "ฮาร์ดแวร์ อุปกรณ์ และเครื่องมือที่ใช้ในการทำงานประจำวัน",
+	[Key.devicesCount]: "รายการ",
 	[Key.devicesCounts]: "รายการ",
 	[Key.devicesNoResults]: "ไม่พบอุปกรณ์ที่ตรงกับตัวกรอง",
 	[Key.devicesSearchPlaceholder]: "ค้นหาด้วยชื่อ แบรนด์ หรือสเปก...",
@@ -105,6 +121,7 @@ export const th: Translation = {
 
 	[Key.games]: "เกม",
 	[Key.gamesBanner]: "เกมที่เล่น — ปกเกม คะแนน เวลาเล่น และรีวิวสั้น",
+	[Key.gamesCount]: "เกม",
 	[Key.gamesCounts]: "เกม",
 	[Key.gamesNoResults]: "ไม่พบเกมที่ตรงกับตัวกรอง",
 	[Key.gamesSearchPlaceholder]: "ค้นหาตามชื่อ ผู้พัฒนา หรือประเภท...",
@@ -116,11 +133,11 @@ export const th: Translation = {
 	[Key.gamesViewDetails]: "หน้าร้านค้า",
 	[Key.gamesFeatured]: "แนะนำ",
 	[Key.gamesHours]: "ชม.",
-	[Key.gamesRating]: "คะแนน",
 
 	[Key.timeline]: "ไทม์ไลน์",
 	[Key.timelineBanner]: "เส้นทางการเติบโต เหตุการณ์สำคัญ และบันทึกหมุดหมายชีวิต",
 	[Key.timelineFeatured]: "เหตุการณ์สำคัญ",
+	[Key.timelineCount]: "หมุดหมาย",
 	[Key.timelineCounts]: "หมุดหมาย",
 	[Key.timelineCategories]: "หมวดหมู่ไทม์ไลน์",
 	[Key.timelineNoResults]: "ไม่พบรายการที่ตรงกับหมวดหมู่นี้",
@@ -128,6 +145,7 @@ export const th: Translation = {
 	[Key.albums]: "อัลบั้ม",
 	[Key.albumsBanner]: "คลังภาพของสถานที่ ผู้คน และช่วงเวลาที่ผ่านไป",
 	[Key.albumsNoResults]: "ไม่พบอัลบั้มที่ตรงกับตัวกรอง",
+	[Key.albumsCount]: "อัลบั้ม",
 	[Key.albumsCounts]: "อัลบั้ม",
 	[Key.albumsBack]: "กลับไปที่อัลบั้ม",
 	[Key.albumsPhotos]: "รูปภาพ",
@@ -364,7 +382,7 @@ export const th: Translation = {
 	[Key.layoutList]: "รายการ",
 	[Key.layoutGrid]: "กริด",
 	[Key.resetConfirmTitle]: "รีเซ็ตธีมหรือไม่",
-	[Key.resetConfirmMessage]: "จะคืนค่าสีหลัก สไตล์สี และสเปกสีกลับเป็นค่าเริ่มต้น",
+	[Key.resetConfirmMessage]: "การตั้งค่าการแสดงผลทั้งหมดจะกลับเป็นค่าเริ่มต้นของเว็บไซต์",
 	[Key.cancel]: "ยกเลิก",
 	[Key.reset]: "รีเซ็ต",
 

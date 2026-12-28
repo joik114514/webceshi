@@ -142,8 +142,8 @@ test.describe("番剧页", () => {
 		);
 		// 未知状态值 → 空态文案
 		await page.goto("/anime/?status=nonsense");
-		await expect(page.locator(".anime-section__empty")).toBeVisible();
-		await expect(page.locator(".anime-section__empty")).toContainText(
+		await expect(page.locator(".anime-section .empty-state")).toBeVisible();
+		await expect(page.locator(".anime-section .empty-state")).toContainText(
 			"No anime matched your filter",
 		);
 	});
@@ -216,10 +216,10 @@ test.describe("番剧页", () => {
 		page,
 	}) => {
 		const listBtn = page.locator(
-			'.anime-section__layout-btn[aria-label="List"]',
+			'.anime-section .m3-button-group__item[aria-label="List"]',
 		);
 		const gridBtn = page.locator(
-			'.anime-section__layout-btn[aria-label="Grid"]',
+			'.anime-section .m3-button-group__item[aria-label="Grid"]',
 		);
 
 		// 默认 grid 海报网格

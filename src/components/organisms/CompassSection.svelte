@@ -9,15 +9,16 @@
  * 分组标题用站内 SectionTitle 语言（归档/日历同款），不引入额外装置。
  */
 import Card from "@components/atoms/display/Card.svelte";
-import Icon from "@components/atoms/display/Icon.svelte";
 import CollectionFilters from "@components/molecules/CollectionFilters.svelte";
 import CompassTile from "@components/molecules/CompassTile.svelte";
+import EmptyState from "@components/molecules/EmptyState.svelte";
 import PageHeader from "@components/molecules/PageHeader.svelte";
 import SectionTitle from "@components/molecules/SectionTitle.svelte";
 import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
+import { createListHistory } from "@utils/list-history";
 import { onMount } from "svelte";
-import type { CompassShelf } from "../../data/compass";
+import type { CompassShelf } from "@/data/compass";
 
 let {
 	shelves = [] as CompassShelf[],
@@ -31,7 +32,6 @@ let {
 
 let query = $state("");
 let selectedGroup = $state("");
-let initialized = false;
 
 /** 分组筛选 chips（filter 单选，再点取消；分组图标作前置） */
 const groupItems = $derived(
@@ -73,29 +73,34 @@ const totalCount = $derived(
 	filteredShelves.reduce((sum, shelf) => sum + shelf.entries.length, 0),
 );
 
-// 筛选状态同步到 URL（?q= / ?group=），刷新/分享/回退保留
-$effect(() => {
-	const q = query;
-	const g = selectedGroup;
-	if (!initialized) return;
-	const params = new URLSearchParams(window.location.search);
-	params.delete("q");
-	params.delete("group");
-	if (q) params.set("q", q);
-	if (g) params.set("group", g);
-	const qs = params.toString();
-	history.replaceState(
-		history.state,
-		"",
-		qs ? `?${qs}` : window.location.pathname,
-	);
+const listHistory = createListHistory({
+	read: (params) => {
+		query = params.get("q") || "";
+		selectedGroup = params.get("group") || "";
+	},
+	write: (params) => {
+		params.delete("q");
+		params.delete("group");
+		if (query) params.set("q", query);
+		if (selectedGroup) params.set("group", selectedGroup);
+	},
+	element: () => document.querySelector<HTMLElement>(".compass-section"),
 });
 
+function setQuery(value: string) {
+	query = value;
+	listHistory.replace();
+}
+
+function setGroup(value: string) {
+	selectedGroup = value;
+	listHistory.replace();
+}
+
 onMount(() => {
-	const params = new URLSearchParams(window.location.search);
-	query = params.get("q") || "";
-	selectedGroup = params.get("group") || "";
-	initialized = true;
+	const disconnect = listHistory.connect();
+	listHistory.replace();
+	return disconnect;
 });
 </script>
 
@@ -108,11 +113,11 @@ onMount(() => {
 
 	{#if shelves.length > 0}
 		<CollectionFilters
-			bind:query
-			bind:category={selectedGroup}
+			bind:query={() => query, setQuery}
+			bind:category={() => selectedGroup, setGroup}
 			items={groupItems.length > 1 ? groupItems : []}
 			label={i18n(I18nKey.compassFilterLabel)}
-			count={totalCount === 1 ? "" : `${totalCount} ${i18n(I18nKey.compassCounts)}`}
+			count={`${totalCount} ${i18n(totalCount === 1 ? I18nKey.compassCount : I18nKey.compassCounts)}`}
 		/>
 	{/if}
 
@@ -130,29 +135,17 @@ onMount(() => {
 			{/each}
 		{/key}
 	{:else}
-		<div class="compass-section__empty" role="status">
-			<Icon icon="material-symbols:search-off-outline-rounded" aria-hidden="true" />
-			<span>{i18n(I18nKey.compassNoResults)}</span>
-		</div>
+		<EmptyState
+			icon="material-symbols:search-off-outline-rounded"
+			label={shelves.length === 0 ? i18n(I18nKey.noData) : i18n(I18nKey.compassNoResults)}
+		/>
 	{/if}
 </Card>
 
 <style lang="stylus">
-.compass-section
-	&__empty
-		display: flex
-		flex-direction: column
-		align-items: center
-		justify-content: center
-		gap: var(--m3e-space-3)
-		min-height: 11rem
-		padding-top: var(--m3e-space-6)
-		color: var(--on-surface-variant)
-		font: var(--m3e-type-body-large)
-		> :global(svg)
-			width: 2.5rem
-			height: 2.5rem
+@import "../../styles/breakpoints.styl"
 
+.compass-section
 /* 分组：间距 + 站内 SectionTitle 标题行（自带 margin-bottom） */
 .compass-shelf
 	margin-top: var(--m3e-space-6)
@@ -162,7 +155,7 @@ onMount(() => {
 	grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr))
 	gap: var(--m3e-space-3)
 
-	@media (max-width: 39.99rem)
+	@media (max-width: bp-sm - 1px)
 		grid-template-columns: repeat(2, minmax(0, 1fr))
 		gap: var(--m3e-space-2)
 </style>
